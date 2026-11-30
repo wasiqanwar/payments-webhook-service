@@ -13,6 +13,9 @@ import { StripeCheckoutClient } from './stripe-checkout.client';
       useFactory: (config: AppConfig) =>
         new Stripe(config.stripeSecretKey, {
           typescript: true,
+          // Stripe's default timeout is 80s. Fail the order request sooner if the API is unreachable.
+          timeout: 10_000,
+          maxNetworkRetries: 1,
         }),
     },
     StripeCheckoutClient,

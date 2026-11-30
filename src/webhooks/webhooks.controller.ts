@@ -1,10 +1,15 @@
 import { BadRequestException, Controller, Headers, HttpCode, Post, RawBody } from '@nestjs/common';
-import { ApiHeader, ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { ApiHeader, ApiOkResponse, ApiOperation, ApiProperty, ApiTags } from '@nestjs/swagger';
 import { InboxService } from '../inbox/inbox.service';
 import { StripeSignatureService } from './stripe-signature.service';
 
 class WebhookAckDto {
+  @ApiProperty({ example: true })
   received!: true;
+
+  @ApiProperty({
+    description: 'True when this Stripe event id was already stored.',
+  })
   duplicate!: boolean;
 }
 
