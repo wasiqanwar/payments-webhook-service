@@ -1,7 +1,7 @@
 import { INestApplication } from '@nestjs/common';
 import request from 'supertest';
 import { DataSource } from 'typeorm';
-import { checkoutDouble, createTestApp, resetOrders } from './helpers/test-app';
+import { checkoutDouble, createTestApp, resetDatabase } from './helpers/test-app';
 
 describe('Orders', () => {
   let app: INestApplication;
@@ -13,7 +13,7 @@ describe('Orders', () => {
 
   beforeEach(async () => {
     checkout.createSession.mockClear();
-    await resetOrders(app);
+    await resetDatabase(app);
   });
 
   afterAll(async () => {

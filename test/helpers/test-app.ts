@@ -33,6 +33,8 @@ export async function createTestApp(
   return app;
 }
 
-export async function resetOrders(app: INestApplication): Promise<void> {
-  await app.get(DataSource).query('TRUNCATE TABLE orders RESTART IDENTITY CASCADE');
+export async function resetDatabase(app: INestApplication): Promise<void> {
+  await app
+    .get(DataSource)
+    .query('TRUNCATE TABLE processed_events, orders RESTART IDENTITY CASCADE');
 }

@@ -59,7 +59,16 @@ export class OrdersService {
       });
       return { order: saved, checkoutUrl: session.url };
     } catch (error) {
-      await this.orders.delete(order.id);
+      try {
+        await this.orders.delete(order.id);
+      } catch (deleteError) {
+        this.logger.error({
+          event: 'order.checkout_failed',
+          orderId: order.id,
+          outcome: 'delete_failed',
+          err: deleteError instanceof Error ? deleteError.message : 'unknown error',
+        });
+      }
       this.logger.error({
         event: 'order.checkout_failed',
         orderId: order.id,

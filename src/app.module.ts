@@ -8,8 +8,11 @@ import { AppConfigModule } from './config/app-config.module';
 import { APP_CONFIG } from './config/tokens';
 import type { AppConfig } from './config/env';
 import { CreateOrders1764460800000 } from './database/migrations/1764460800000-CreateOrders';
+import { CreateProcessedEvents1764460801000 } from './database/migrations/1764460801000-CreateProcessedEvents';
 import { HealthModule } from './health/health.module';
+import { InboxModule } from './inbox/inbox.module';
 import { OrdersModule } from './orders/orders.module';
+import { WebhooksModule } from './webhooks/webhooks.module';
 
 @Module({
   imports: [
@@ -23,11 +26,13 @@ import { OrdersModule } from './orders/orders.module';
         autoLoadEntities: true,
         synchronize: false,
         migrationsRun: true,
-        migrations: [CreateOrders1764460800000],
+        migrations: [CreateOrders1764460800000, CreateProcessedEvents1764460801000],
       }),
     }),
     HealthModule,
     OrdersModule,
+    InboxModule,
+    WebhooksModule,
   ],
   providers: [
     {
